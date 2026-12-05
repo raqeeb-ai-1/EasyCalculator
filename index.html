@@ -1,0 +1,808 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EasyCalculator.pk offers free online Age, BMI, Percentage, Discount, Unit and Currency calculators.">
+<meta name="theme-color" content="#0A2540">
+
+<title>EasyCalculator.pk - Free Online Calculators</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:'Segoe UI',sans-serif;
+}
+
+body{
+ background:#F2F7F6;
+ color:#0A2540;
+ line-height:1.5;
+}
+
+header{
+ background:#0A2540;
+ color:white;
+ padding:15px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+}
+
+.logo{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ font-size:23px;
+ font-weight:800;
+}
+
+.logo span{
+ color:#2DD4A7;
+}
+
+.logo-icon{
+ width:46px;
+ height:46px;
+ background:#2DD4A7;
+ border-radius:12px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:26px;
+}
+
+nav a{
+ color:white;
+ text-decoration:none;
+ margin-left:20px;
+ font-weight:600;
+}
+
+nav a:hover{
+ color:#2DD4A7;
+}
+
+.hero{
+ background:linear-gradient(135deg,#0A2540,#0F4C5C);
+ color:white;
+ text-align:center;
+ padding:65px 20px;
+ border-radius:0 0 30px 30px;
+}
+
+.hero h1{
+ font-size:clamp(30px,5vw,44px);
+ line-height:1.2;
+}
+
+.hero h1 span{
+ color:#2DD4A7;
+}
+
+.hero p{
+ margin:15px auto 5px;
+ opacity:.9;
+ font-size:17px;
+}
+
+.section-title{
+ text-align:center;
+ margin:35px 10px 0;
+ font-size:28px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+ gap:20px;
+ padding:30px 5%;
+}
+
+.card{
+ background:white;
+ padding:25px;
+ border-radius:20px;
+ box-shadow:0 10px 25px rgba(0,0,0,.07);
+ border-top:5px solid #2DD4A7;
+ transition:.2s;
+}
+
+.card:hover{
+ transform:translateY(-4px);
+ box-shadow:0 14px 30px rgba(0,0,0,.11);
+}
+
+.card:nth-child(2){border-top-color:#FFB703}
+.card:nth-child(3){border-top-color:#4361EE}
+.card:nth-child(4){border-top-color:#FF5D8F}
+.card:nth-child(5){border-top-color:#7209B7}
+.card:nth-child(6){border-top-color:#00B4D8}
+
+.card h3{
+ margin-bottom:10px;
+ font-size:20px;
+}
+
+.card p{
+ font-size:14px;
+ color:#666;
+ margin-bottom:16px;
+}
+
+.card input,
+.card select{
+ width:100%;
+ padding:12px;
+ border:1px solid #ddd;
+ border-radius:10px;
+ margin-bottom:10px;
+ outline:none;
+ background:white;
+ font-size:15px;
+}
+
+.card input:focus,
+.card select:focus{
+ border-color:#2DD4A7;
+}
+
+.card button{
+ width:100%;
+ padding:12px;
+ background:#0A2540;
+ color:white;
+ border:none;
+ border-radius:10px;
+ font-weight:700;
+ cursor:pointer;
+ font-size:15px;
+}
+
+.card button:hover{
+ background:#2DD4A7;
+ color:#0A2540;
+}
+
+.result{
+ margin-top:12px;
+ background:#E8FFF6;
+ padding:12px;
+ border-radius:10px;
+ font-weight:700;
+ text-align:center;
+ line-height:1.7;
+ overflow-wrap:anywhere;
+}
+
+.result.error{
+ background:#FFF0F0;
+ color:#C62828;
+}
+
+.small-note{
+ font-size:12px;
+ color:#777;
+ margin-top:8px;
+}
+
+.about{
+ background:white;
+ margin:10px 5% 30px;
+ padding:30px;
+ border-radius:18px;
+ text-align:center;
+ box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.about h2{
+ margin-bottom:10px;
+}
+
+.about p{
+ color:#555;
+}
+
+footer{
+ background:#0A2540;
+ color:white;
+ text-align:center;
+ padding:25px;
+ margin-top:20px;
+}
+
+footer b{
+ color:#2DD4A7;
+}
+
+@media(max-width:600px){
+
+ header{
+  justify-content:center;
+  gap:12px;
+ }
+
+ nav{
+  width:100%;
+  text-align:center;
+ }
+
+ nav a{
+  margin:0 9px;
+  font-size:14px;
+ }
+
+ .hero{
+  padding:45px 15px;
+ }
+
+ .grid{
+  padding:20px 4%;
+  gap:15px;
+ }
+
+ .card{
+  padding:20px;
+ }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+ <div class="logo">
+  <div class="logo-icon">🧮</div>
+  <div>Easy<span>Calculator</span>.pk</div>
+ </div>
+
+ <nav>
+  <a href="#">Home</a>
+  <a href="#tools">Tools</a>
+  <a href="#about">About</a>
+ </nav>
+
+</header>
+
+<section class="hero">
+
+ <h1>Every Calculation,<br>
+ <span>In One Second.</span></h1>
+
+ <p>Pakistan's Easy & Free Online Calculator Tools</p>
+ <p>100% Free • No Sign Up Required</p>
+
+</section>
+
+<h2 class="section-title" id="tools">
+ Our Free Calculator Tools
+</h2>
+
+<div class="grid">
+
+<!-- AGE CALCULATOR -->
+
+<div class="card">
+
+ <h3>🎂 Age Calculator</h3>
+
+ <p>Find your exact age in years, months and days.</p>
+
+ <input type="date" id="dob">
+
+ <button onclick="calcAge()">
+ Calculate Age
+ </button>
+
+ <div class="result" id="ageRes">
+ Your result will appear here
+ </div>
+
+</div>
+
+
+<!-- BMI CALCULATOR -->
+
+<div class="card">
+
+ <h3>⚖️ BMI Calculator</h3>
+
+ <p>Calculate your Body Mass Index.</p>
+
+ <input type="number" id="w"
+ placeholder="Weight (kg)" min="0" step="any">
+
+ <input type="number" id="feet"
+ placeholder="Height (feet)" min="0" step="any">
+
+ <input type="number" id="inches"
+ placeholder="Additional height (inches)"
+ min="0" max="11.99" step="any">
+
+ <button onclick="calcBMI()">
+ Calculate BMI
+ </button>
+
+ <div class="result" id="bmiRes">
+ Your result will appear here
+ </div>
+
+ <p class="small-note">
+ Adult BMI categories are standard for both men and women.
+ </p>
+
+</div>
+
+
+<!-- PERCENTAGE CALCULATOR -->
+
+<div class="card">
+
+ <h3>📊 Percentage Calculator</h3>
+
+ <p>Find percentage of any number easily.</p>
+
+ <input type="number" id="p1"
+ placeholder="Enter percentage">
+
+ <input type="number" id="p2"
+ placeholder="Enter total number">
+
+ <button onclick="calcPer()">
+ Calculate %
+ </button>
+
+ <div class="result" id="perRes">
+ Your result will appear here
+ </div>
+
+</div>
+
+
+<!-- DISCOUNT CALCULATOR -->
+
+<div class="card">
+
+ <h3>🏷️ Discount Calculator</h3>
+
+ <p>Find your final price after discount.</p>
+
+ <input type="number" id="price"
+ placeholder="Original Price (Rs)" min="0">
+
+ <input type="number" id="disc"
+ placeholder="Discount (%)" min="0" max="100">
+
+ <button onclick="calcDisc()">
+ Calculate Discount
+ </button>
+
+ <div class="result" id="discRes">
+ Your result will appear here
+ </div>
+
+</div>
+
+
+<!-- UNIT CONVERTER -->
+
+<div class="card">
+
+ <h3>📏 Unit Converter</h3>
+
+ <p>Convert Feet, Meter, KM, Miles, Inches & CM.</p>
+
+ <input type="number" id="unitVal"
+ placeholder="Enter Value">
+
+ <select id="fromUnit">
+  <option value="feet">Feet</option>
+  <option value="meter">Meter</option>
+  <option value="km">Kilometer</option>
+  <option value="miles">Miles</option>
+  <option value="inches">Inches</option>
+  <option value="cm">Centimeter</option>
+ </select>
+
+ <select id="toUnit">
+  <option value="meter">Meter</option>
+  <option value="feet">Feet</option>
+  <option value="km">Kilometer</option>
+  <option value="miles">Miles</option>
+  <option value="inches">Inches</option>
+  <option value="cm">Centimeter</option>
+ </select>
+
+ <button onclick="calcUnit()">
+ Convert Now
+ </button>
+
+ <div class="result" id="unitRes">
+ Your result will appear here
+ </div>
+
+</div>
+
+
+<!-- CURRENCY CONVERTER -->
+
+<div class="card">
+
+ <h3>💵 Currency Converter</h3>
+
+ <p>Convert US Dollars (USD) to Pakistani Rupees (PKR).</p>
+
+ <input type="number" id="usd"
+ placeholder="Enter USD Amount" min="0">
+
+ <input type="number" id="rate"
+ value="278" placeholder="Exchange rate (PKR per USD)"
+ min="0.01" step="any">
+
+ <button onclick="calcCurr()">
+ Convert to PKR
+ </button>
+
+ <div class="result" id="currRes">
+ Your result will appear here
+ </div>
+
+ <p class="small-note">
+ Exchange rate is editable and approximate.
+ Check current rates before transactions.
+ </p>
+
+</div>
+
+</div>
+
+
+<!-- ABOUT SECTION -->
+
+<section class="about" id="about">
+
+ <h2>About EasyCalculator.pk</h2>
+
+ <p>
+ EasyCalculator.pk provides simple, useful and free online
+ calculator tools. Calculate your age, BMI, percentages,
+ discounts, unit conversions and currency conversions
+ quickly and easily.
+ </p>
+
+ <p style="margin-top:10px">
+ Our goal is to make everyday calculations easier for everyone.
+ </p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+ <p>
+ © 2026 <b>EasyCalculator.pk</b> - Made for Pakistan 🇵🇰
+ </p>
+
+ <p style="margin-top:7px;font-size:13px">
+ Free Online Calculator Tools
+ </p>
+
+</footer>
+
+
+<script>
+
+// RESULT DISPLAY FUNCTION
+
+function showResult(id,message,error=false){
+
+ const el=document.getElementById(id);
+
+ el.innerHTML=message;
+
+ el.classList.toggle('error',error);
+
+}
+
+
+// AGE CALCULATOR
+
+function calcAge(){
+
+ const val=document.getElementById('dob').value;
+
+ if(!val){
+  showResult('ageRes','Please select your date of birth',true);
+  return;
+ }
+
+ const birth=new Date(val+'T00:00:00');
+
+ const today=new Date();
+
+ today.setHours(0,0,0,0);
+
+ if(birth>today){
+  showResult('ageRes','Date of birth cannot be in the future',true);
+  return;
+ }
+
+ let years=today.getFullYear()-birth.getFullYear();
+
+ let months=today.getMonth()-birth.getMonth();
+
+ let days=today.getDate()-birth.getDate();
+
+ if(days<0){
+
+  months--;
+
+  const lastMonthDays=
+  new Date(today.getFullYear(),today.getMonth(),0).getDate();
+
+  days+=lastMonthDays;
+
+ }
+
+ if(months<0){
+
+  years--;
+
+  months+=12;
+
+ }
+
+ showResult(
+  'ageRes',
+  years+' Years<br>'+
+  months+' Months<br>'+
+  days+' Days'
+ );
+
+}
+
+
+// BMI CALCULATOR
+
+function calcBMI(){
+
+ const weightInput=document.getElementById('w');
+ const feetInput=document.getElementById('feet');
+ const inchesInput=document.getElementById('inches');
+
+ const weight=Number(weightInput.value);
+ const feet=Number(feetInput.value);
+ const inches=inchesInput.value===''?0:Number(inchesInput.value);
+
+ if(
+  weightInput.value===''||
+  feetInput.value===''||
+  weight<=0||
+  feet<=0||
+  inches<0||
+  inches>=12
+ ){
+
+  showResult(
+   'bmiRes',
+   'Please enter valid weight and height.',
+   true
+  );
+
+  return;
+
+ }
+
+ const heightMeters=(feet*12+inches)*0.0254;
+
+ const bmi=weight/(heightMeters*heightMeters);
+
+ let category;
+
+ if(bmi<18.5){
+  category='Underweight';
+ }
+ else if(bmi<25){
+  category='Normal Weight';
+ }
+ else if(bmi<30){
+  category='Overweight';
+ }
+ else{
+  category='Obesity Range';
+ }
+
+ showResult(
+  'bmiRes',
+  'Your BMI: '+bmi.toFixed(1)+
+  '<br>Category: '+category
+ );
+
+}
+
+
+// PERCENTAGE CALCULATOR
+
+function calcPer(){
+
+ const aInput=document.getElementById('p1');
+ const bInput=document.getElementById('p2');
+
+ const a=Number(aInput.value);
+ const b=Number(bInput.value);
+
+ if(
+  aInput.value===''||
+  bInput.value===''||
+  b===0
+ ){
+
+  showResult(
+   'perRes',
+   'Please enter valid numbers. Total cannot be zero.',
+   true
+  );
+
+  return;
+
+ }
+
+ const result=(a/100)*b;
+
+ showResult(
+  'perRes',
+  'Result: '+result.toLocaleString(
+   undefined,{maximumFractionDigits:2}
+  )
+ );
+
+}
+
+
+// DISCOUNT CALCULATOR
+
+function calcDisc(){
+
+ const pInput=document.getElementById('price');
+ const dInput=document.getElementById('disc');
+
+ const p=Number(pInput.value);
+ const d=Number(dInput.value);
+
+ if(
+  pInput.value===''||
+  dInput.value===''||
+  p<0||
+  d<0||
+  d>100
+ ){
+
+  showResult(
+   'discRes',
+   'Enter a valid price and discount between 0 and 100.',
+   true
+  );
+
+  return;
+
+ }
+
+ const saved=p*d/100;
+
+ const finalPrice=p-saved;
+
+ showResult(
+  'discRes',
+  'You Save: Rs '+saved.toFixed(2)+
+  '<br>Final Price: Rs '+finalPrice.toFixed(2)
+ );
+
+}
+
+
+// UNIT CONVERTER
+
+function calcUnit(){
+
+ const input=document.getElementById('unitVal');
+
+ const v=Number(input.value);
+
+ if(
+  input.value===''||
+  !Number.isFinite(v)
+ ){
+
+  showResult(
+   'unitRes',
+   'Please enter a valid value.',
+   true
+  );
+
+  return;
+
+ }
+
+ const from=document.getElementById('fromUnit').value;
+
+ const to=document.getElementById('toUnit').value;
+
+ const rates={
+
+  feet:0.3048,
+  meter:1,
+  km:1000,
+  miles:1609.344,
+  inches:0.0254,
+  cm:0.01
+
+ };
+
+ const result=(v*rates[from])/rates[to];
+
+ showResult(
+  'unitRes',
+  v+' '+from+' = '+
+  result.toLocaleString(
+   undefined,{maximumFractionDigits:6}
+  )+' '+to
+ );
+
+}
+
+
+// CURRENCY CONVERTER
+
+function calcCurr(){
+
+ const input=document.getElementById('usd');
+
+ const u=Number(input.value);
+
+ const rate=Number(document.getElementById('rate').value);
+
+ if(
+  input.value===''||
+  u<0||
+  !Number.isFinite(u)||
+  !Number.isFinite(rate)||
+  rate<=0
+ ){
+
+  showResult(
+   'currRes',
+   'Please enter a valid amount and exchange rate.',
+   true
+  );
+
+  return;
+
+ }
+
+ const pkr=u*rate;
+
+ showResult(
+  'currRes',
+  '$'+u.toLocaleString(
+   undefined,{maximumFractionDigits:2}
+  )+
+  ' = Rs '+pkr.toLocaleString(
+   undefined,{maximumFractionDigits:2}
+  )
+ );
+
+}
+
+</script>
+
+</body>
+</html>
